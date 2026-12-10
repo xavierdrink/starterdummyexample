@@ -1,0 +1,936 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7f5ef">
+<meta name="description" content="Sela Coffee - Temukan jeda terbaik di antara kesibukan harimu.">
+
+<title>Sela Coffee — A Little Space for Yourself</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #f7f5ef;
+  --dark: #252820;
+  --green: #45563e;
+  --muted: #858579;
+  --line: #e5e2d9;
+  --cream: #ede9df;
+  --white: #fffefa;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--dark);
+  line-height: 1.7;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.container {
+  width: min(1160px, 90%);
+  margin: auto;
+}
+
+.serif {
+  font-family: 'Playfair Display', serif;
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--green);
+  font-weight: 700;
+}
+
+/* NAVBAR */
+
+header {
+  height: 82px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  background: rgba(247,245,239,.96);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(15px);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+.logo span {
+  color: #81916f;
+}
+
+.nav-links {
+  display: flex;
+  gap: 35px;
+  align-items: center;
+  font-size: 13px;
+  color: #57594f;
+}
+
+.nav-links a:hover {
+  color: var(--green);
+}
+
+.nav-cta {
+  padding: 12px 21px;
+  background: var(--green);
+  color: white;
+  border-radius: 3px;
+  font-size: 12px;
+  transition: .25s;
+}
+
+.nav-cta:hover {
+  background: var(--dark);
+}
+
+.menu-toggle {
+  display: none;
+  border: 0;
+  background: none;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+  padding: 85px 0 95px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: .92fr 1.08fr;
+  align-items: center;
+  gap: 65px;
+}
+
+.hero-copy {
+  padding-bottom: 10px;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(44px, 5.5vw, 73px);
+  font-weight: 500;
+  line-height: 1.13;
+  letter-spacing: -2.5px;
+  margin: 22px 0;
+}
+
+.hero h1 em {
+  color: var(--green);
+  font-weight: 400;
+}
+
+.hero-desc {
+  color: var(--muted);
+  max-width: 410px;
+  font-size: 14px;
+  line-height: 2;
+  margin-bottom: 32px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: var(--green);
+  color: white;
+  padding: 15px 24px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 3px;
+  transition: .25s;
+}
+
+.button:hover {
+  background: var(--dark);
+  transform: translateY(-2px);
+}
+
+.text-link {
+  display: inline-block;
+  margin-left: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  border-bottom: 1px solid var(--dark);
+  padding-bottom: 4px;
+}
+
+.hero-note {
+  margin-top: 50px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.note-line {
+  height: 1px;
+  width: 38px;
+  background: var(--green);
+}
+
+.hero-image {
+  height: 535px;
+  position: relative;
+  background: #ded9cb;
+}
+
+.hero-image img {
+  object-position: center;
+}
+
+.image-caption {
+  position: absolute;
+  bottom: -20px;
+  left: -28px;
+  background: var(--white);
+  padding: 17px 24px;
+  box-shadow: 0 8px 35px #0000000c;
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+}
+
+/* INTRO STRIP */
+
+.intro-strip {
+  background: var(--green);
+  color: white;
+  padding: 24px 0;
+}
+
+.strip-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.strip-inner span {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  opacity: .85;
+}
+
+/* ABOUT */
+
+.section {
+  padding: 105px 0;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 90px;
+  align-items: center;
+}
+
+.about-image {
+  height: 480px;
+  background: var(--cream);
+}
+
+.about-copy h2,
+.section-heading h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(35px, 4vw, 49px);
+  line-height: 1.2;
+  font-weight: 500;
+  margin: 20px 0;
+  letter-spacing: -1px;
+}
+
+.about-copy p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 2.1;
+  margin-bottom: 18px;
+}
+
+.signature {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 21px;
+  margin-top: 27px;
+  color: var(--green);
+}
+
+/* MENU */
+
+.menu-section {
+  background: #eeece4;
+}
+
+.section-heading {
+  text-align: center;
+  max-width: 570px;
+  margin: 0 auto 52px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.menu-card {
+  background: var(--white);
+  overflow: hidden;
+  transition: .3s;
+}
+
+.menu-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 35px #0000000c;
+}
+
+.menu-image {
+  height: 270px;
+  overflow: hidden;
+  background: #dcd7c9;
+}
+
+.menu-image img {
+  transition: transform .6s;
+}
+
+.menu-card:hover img {
+  transform: scale(1.045);
+}
+
+.menu-info {
+  padding: 24px;
+}
+
+.menu-info h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 21px;
+  font-weight: 500;
+}
+
+.menu-info p {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 8px;
+  line-height: 1.8;
+}
+
+.menu-price {
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 700;
+  margin-top: 15px;
+}
+
+/* QUOTE */
+
+.quote-section {
+  padding: 100px 20px;
+  text-align: center;
+}
+
+.quote-section h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(30px, 4vw, 47px);
+  font-weight: 400;
+  max-width: 760px;
+  margin: 20px auto;
+  line-height: 1.4;
+}
+
+.quote-section p {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 2px;
+}
+
+/* VISIT */
+
+.visit-section {
+  background: var(--green);
+  color: white;
+  padding: 85px 0;
+}
+
+.visit-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 70px;
+}
+
+.visit-grid h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 46px;
+  font-weight: 400;
+  line-height: 1.2;
+  margin: 20px 0;
+}
+
+.visit-grid p {
+  color: #e0e4db;
+  font-size: 13px;
+  line-height: 2;
+}
+
+.visit-details {
+  display: grid;
+  gap: 23px;
+  margin-top: 30px;
+}
+
+.visit-details strong {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 1px;
+  margin-bottom: 5px;
+}
+
+.visit-details span {
+  color: #e0e4db;
+  font-size: 12px;
+}
+
+.visit-image {
+  height: 410px;
+  background: #ded9cb;
+}
+
+.visit-image img {
+  object-position: center;
+}
+
+.visit-section .button {
+  background: var(--white);
+  color: var(--green);
+  margin-top: 30px;
+}
+
+/* FOOTER */
+
+footer {
+  padding: 35px 0;
+  background: #252820;
+  color: white;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.footer-inner p {
+  font-size: 11px;
+  color: #a7aa9e;
+}
+
+.footer-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+}
+
+/* WHATSAPP */
+
+.wa-float {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  z-index: 90;
+  width: 54px;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #218b59;
+  color: white;
+  font-size: 23px;
+  box-shadow: 0 5px 20px #0002;
+  transition: .2s;
+}
+
+.wa-float:hover {
+  transform: translateY(-4px);
+}
+
+/* IMAGE FALLBACK */
+
+.photo {
+  background: linear-gradient(135deg, #d8d4c7, #aaa994);
+  overflow: hidden;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo img:not([src]),
+.photo img[src=""] {
+  display: none;
+}
+
+/* MOBILE */
+
+@media(max-width: 800px) {
+  header {
+    height: 70px;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    background: var(--bg);
+    padding: 25px 5%;
+    flex-direction: column;
+    align-items: flex-start;
+    border-bottom: 1px solid var(--line);
+    gap: 22px;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .hero {
+    padding: 55px 0 75px;
+  }
+
+  .hero-grid,
+  .about-grid,
+  .visit-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .hero h1 {
+    font-size: 49px;
+  }
+
+  .hero-image {
+    height: 390px;
+    margin-left: 10px;
+  }
+
+  .image-caption {
+    left: -10px;
+  }
+
+  .about-image {
+    height: 350px;
+  }
+
+  .about-grid {
+    gap: 35px;
+  }
+
+  .section {
+    padding: 75px 0;
+  }
+
+  .menu-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .menu-image {
+    height: 290px;
+  }
+
+  .quote-section {
+    padding: 75px 20px;
+  }
+
+  .visit-grid h2 {
+    font-size: 39px;
+  }
+
+  .visit-image {
+    height: 330px;
+  }
+}
+
+@media(max-width: 400px) {
+  .hero h1 {
+    font-size: 42px;
+  }
+
+  .hero-image {
+    height: 320px;
+  }
+
+  .text-link {
+    margin-left: 10px;
+  }
+
+  .strip-inner {
+    justify-content: center;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#" class="logo">sela<span>.</span></a>
+
+    <button class="menu-toggle" id="menuToggle"
+      aria-label="Buka navigasi" aria-expanded="false">☰</button>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#home">Beranda</a>
+      <a href="#about">Cerita Kami</a>
+      <a href="#menu">Menu</a>
+      <a href="#visit">Lokasi</a>
+      <a href="#visit" class="nav-cta">Kunjungi Kami ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+  <div class="container hero-grid">
+
+    <div class="hero-copy">
+      <div class="eyebrow">Coffee · Conversation · Comfort</div>
+
+      <h1>
+        Take a break.<br>
+        Find your <em>moment.</em>
+      </h1>
+
+      <p class="hero-desc">
+        Di antara hari yang berjalan begitu cepat,
+        selalu ada ruang untuk berhenti sejenak.
+        Secangkir kopi, suasana yang hangat,
+        dan waktu yang terasa lebih pelan.
+      </p>
+
+      <a href="#menu" class="button">Jelajahi Menu <span>↗</span></a>
+      <a href="#about" class="text-link">Tentang Kami</a>
+
+      <div class="hero-note">
+        <span class="note-line"></span>
+        A little space, just for you.
+      </div>
+    </div>
+
+    <div class="hero-image photo">
+      <img
+        src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1400&q=85"
+        alt="Interior kedai kopi dengan suasana hangat"
+        fetchpriority="high"
+        onerror="this.style.display='none'">
+      <div class="image-caption">A slower kind of morning.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- STRIP -->
+
+<div class="intro-strip">
+  <div class="container strip-inner">
+    <span>Freshly brewed</span>
+    <span>✳</span>
+    <span>Thoughtfully made</span>
+    <span>✳</span>
+    <span>Made for good moments</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+
+<section class="section" id="about">
+  <div class="container about-grid">
+
+    <div class="about-image photo">
+      <img
+        src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1100&q=85"
+        alt="Kopi hangat yang disajikan dengan penuh perhatian"
+        loading="lazy"
+        onerror="this.style.display='none'">
+    </div>
+
+    <div class="about-copy">
+      <div class="eyebrow">Our little story</div>
+
+      <h2>
+        Lebih dari sekadar secangkir kopi.
+      </h2>
+
+      <p>
+        Sela Coffee hadir dari sebuah gagasan sederhana:
+        setiap orang membutuhkan ruang untuk dirinya sendiri.
+      </p>
+
+      <p>
+        Kami percaya bahwa kopi yang baik bukan hanya
+        tentang rasa, tetapi juga tentang proses,
+        suasana, dan cerita yang tercipta di dalamnya.
+      </p>
+
+      <p>
+        Karena terkadang, hal terbaik dalam sehari
+        adalah memberi diri sendiri sedikit waktu.
+      </p>
+
+      <div class="signature">See you at Sela.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- MENU -->
+
+<section class="section menu-section" id="menu">
+  <div class="container">
+
+    <div class="section-heading">
+      <div class="eyebrow">Made with care</div>
+      <h2>Something good for today.</h2>
+      <p>
+        Pilihan sederhana untuk menemani waktu istirahatmu.
+        Dibuat dengan bahan pilihan dan sepenuh hati.
+      </p>
+    </div>
+
+    <div class="menu-grid">
+
+      <article class="menu-card">
+        <div class="menu-image photo">
+          <img
+            src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=85"
+            alt="Espresso based coffee"
+            loading="lazy"
+            onerror="this.style.display='none'">
+        </div>
+        <div class="menu-info">
+          <h3>Classic Latte</h3>
+          <p>Espresso dengan susu lembut dan keseimbangan rasa yang nyaman.</p>
+          <div class="menu-price">Rp25.000</div>
+        </div>
+      </article>
+
+      <article class="menu-card">
+        <div class="menu-image photo">
+          <img
+            src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=900&q=85"
+            alt="Fresh coffee served in a cup"
+            loading="lazy"
+            onerror="this.style.display='none'">
+        </div>
+        <div class="menu-info">
+          <h3>Signature Coffee</h3>
+          <p>Racikan khas dengan karakter rasa yang kuat dan aroma istimewa.</p>
+          <div class="menu-price">Rp28.000</div>
+        </div>
+      </article>
+
+      <article class="menu-card">
+        <div class="menu-image photo">
+          <img
+            src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=900&q=85"
+            alt="Creamy cold beverage"
+            loading="lazy"
+            onerror="this.style.display='none'">
+        </div>
+        <div class="menu-info">
+          <h3>Cold Cream</h3>
+          <p>Minuman dingin creamy dengan sensasi segar untuk menemani harimu.</p>
+          <div class="menu-price">Rp27.000</div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+
+<section class="quote-section">
+  <div class="eyebrow">A moment to remember</div>
+
+  <h2>
+    "Sometimes, all you need is
+    a good coffee and a little time for yourself."
+  </h2>
+
+  <p>THE SELA EXPERIENCE</p>
+</section>
+
+<!-- VISIT -->
+
+<section class="visit-section" id="visit">
+  <div class="container visit-grid">
+
+    <div>
+      <div class="eyebrow" style="color:#d5dfca">Come find us</div>
+
+      <h2>
+        Your next favorite place is waiting.
+      </h2>
+
+      <p>
+        Punya waktu untuk mampir?
+        Kami siap menyambutmu dengan kopi,
+        suasana hangat, dan cerita baru.
+      </p>
+
+      <div class="visit-details">
+        <div>
+          <strong>ALAMAT</strong>
+          <span>Jl. Contoh No. 10, Malang, Jawa Timur</span>
+        </div>
+
+        <div>
+          <strong>JAM OPERASIONAL</strong>
+          <span>Setiap hari · 09.00 – 22.00 WIB</span>
+        </div>
+
+        <div>
+          <strong>HUBUNGI KAMI</strong>
+          <span>WhatsApp: 0812-3456-7890</span>
+        </div>
+      </div>
+
+      <a href="https://wa.me/6281234567890?text=Halo%20Sela%20Coffee"
+         class="button" target="_blank" rel="noopener">
+        Chat via WhatsApp ↗
+      </a>
+    </div>
+
+    <div class="visit-image photo">
+      <img
+        src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1100&q=85"
+        alt="Suasana interior coffee shop"
+        loading="lazy"
+        onerror="this.style.display='none'">
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <div class="footer-logo">sela.</div>
+    <p>© <span id="year"></span> Sela Coffee. A little space for yourself.</p>
+    <p>Made with care.</p>
+  </div>
+</footer>
+
+<a
+  href="https://wa.me/6281234567890?text=Halo%20Sela%20Coffee"
+  class="wa-float"
+  target="_blank"
+  rel="noopener"
+  aria-label="Hubungi kami melalui WhatsApp">
+  ☏
+</a>
+
+<script>
+const menuToggle = document.getElementById('menuToggle');
+const navLinks = document.getElementById('navLinks');
+
+menuToggle.addEventListener('click', () => {
+  const isOpen = navLinks.classList.toggle('active');
+  menuToggle.setAttribute('aria-expanded', isOpen);
+  menuToggle.textContent = isOpen ? '×' : '☰';
+});
+
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', () => {
+    navLinks.classList.remove('active');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.textContent = '☰';
+  });
+});
+
+document.getElementById('year').textContent =
+  new Date().getFullYear();
+</script>
+
+</body>
+</html>
